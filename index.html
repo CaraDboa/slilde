@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Slide de Horários</title>
+
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: black;
+    }
+    iframe {
+        width: 100vw;
+        height: 100vh;
+        border: none;
+    }
+</style>
+
+</head>
+<body>
+
+<iframe id="visor"></iframe>
+
+<script>
+    // LISTA DAS TURMAS (EDITE SE FALTAR ALGUMA)
+    const paginas = [
+        "a_administracao_proeja_noite.html",
+        "a_farmacia_manha.html",
+        "a_informatica_tarde.html",
+        "a_logistica_manha.html",
+        "a_logistica_tarde.html",
+        "a_meio_ambiente_manha.html",
+        "a_meio_ambiente_tarde.html",
+        "a_quimica_tarde.html",
+        "a_seg_trabalho_manha.html",
+        "a_seg_trabalho_tarde.html",
+
+        "b_administracao_proeja_noite.html",
+        "b_farmacia_manha.html",
+        "b_farmacia_tarde.html",
+        "b_logistica_manha.html",
+        "b_logistica_tarde.html",
+        "b_meio_ambiente_manha.html",
+        "b_meio_ambiente_tarde.html",
+        "b_rede_de_comp_tarde.html",
+        "b_redes_de_computadores_manha.html",
+        "b_secretariado_manha.html",
+        "b_seg_trabalho_manha.html",
+
+        "c_sub_logistica_noite.html",
+        "c_sub_meio_ambiente_noite.html",
+        "c_sub_trabalho_noite.html",
+
+        "d_sub_logistica_noite.html",
+        "d_sub_meio_ambiente_noite.html",
+        "d_sub_trabalho_noite.html",
+
+        "dseg_trabalho_proeja_noite.html",
+        "dsub_informatica_tarde.html",
+        "dsub_meio_ambiente.html"
+    ];
+
+    let i = 0;
+    const visor = document.getElementById("visor");
+
+    function trocar() {
+        visor.src = paginas[i];
+        i = (i + 1) % paginas.length; // volta ao início
+    }
+
+    trocar(); // carrega o primeiro
+    setInterval(trocar, 3000); // troca a cada 3 segundos
+</script>
+
+</body>
+</html>
